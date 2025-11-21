@@ -1,0 +1,42 @@
+version: '3.8'
+services:
+  diffusion:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile.base
+    command: tail -f /dev/null
+    volumes:
+      - ./:/workspace
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - capabilities: [gpu]
+  llm:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile.base
+    command: tail -f /dev/null
+    volumes:
+      - ./:/workspace
+  adversary:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile.base
+    command: tail -f /dev/null
+    volumes:
+      - ./:/workspace
+  simulator:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile.base
+    command: tail -f /dev/null
+    volumes:
+      - ./:/workspace
+  evaluator:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile.base
+    command: tail -f /dev/null
+    volumes:
+      - ./:/workspace

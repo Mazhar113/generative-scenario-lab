@@ -1,0 +1,10 @@
+diffusion:
+  model: toy_ldm
+  latent_dim: 64
+  sample_steps: 20
+llm:
+  backend: local
+  model: tiny-llm
+adversary:
+  type: ppo_adversary
+  budget: 50

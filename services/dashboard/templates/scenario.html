@@ -1,0 +1,14 @@
+<!doctype html>
+<html>
+<head><title>Scenario {{ name }}</title></head>
+<body>
+  <h1>Scenario: {{ name }}</h1>
+  {% if image_url %}
+    <h3>State map</h3>
+    <img src="{{ image_url }}" alt="state map" style="max-width:600px"/>
+  {% else %}
+    <p>No image available for this scenario.</p>
+  {% endif %}
+  <p><a href="/">Back</a></p>
+</body>
+</html>

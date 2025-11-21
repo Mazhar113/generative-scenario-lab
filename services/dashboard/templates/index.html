@@ -1,0 +1,42 @@
+<!doctype html>
+<html>
+<head>
+    <title>Scenario Dashboard</title>
+    <script src="https://cdn.plot.ly/plotly-latest.min.js"></script>
+</head>
+<body>
+  <h1>Scenario Dashboard</h1>
+
+  <h2>Batch Evaluation Overview</h2>
+  <div id="reward_chart" style="width:600px;height:400px;"></div>
+
+  <script>
+    fetch('/plot/data')
+    .then(r => r.json())
+    .then(d => {
+        let trace1 = {
+            x: d.iter,
+            y: d.base,
+            mode: 'lines+markers',
+            name: 'Baseline'
+        };
+        let trace2 = {
+            x: d.iter,
+            y: d.adv,
+            mode: 'lines+markers',
+            name: 'Adversarial'
+        };
+        Plotly.newPlot('reward_chart', [trace1, trace2]);
+    });
+  </script>
+
+  <h2>Available Scenarios</h2>
+  <ul>
+  {% for s in sims %}
+    <li><a href="/scenario/{{ s }}">{{ s }}</a></li>
+  {% endfor %}
+  </ul>
+
+  <p><a href="/scenario/drought_30d">Open example scenario (drought_30d)</a></p>
+</body>
+</html>

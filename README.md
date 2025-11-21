@@ -1,23 +1,37 @@
-# Generative Scenario Planning & "What-If" Synthesis — Demo Repo
+# Generative Scenario Lab
 
-This is a lightweight toy demo of a full system for generating scenarios (toy diffusion), expanding narratives (toy LLM), adversarial scenario generation, and running a simulator/agent evaluation.
+A modular, extensible framework for **generative scenario planning**, **adversarial stress-testing**, and **reinforcement learning policy evaluation**.  
+Designed for high-impact “what-if” analysis using **LLMs**, **diffusion models**, **RL agents**, and **adversarial scenario search**.
 
-## Quickstart (CPU-only)
-1. Create a Python virtualenv and install requirements:
-   ```bash
-   python -m venv venv
-   source venv/bin/activate
-   pip install -r requirements.txt
-   ```
-2. Run the demo:
-   ```bash
-   python demo/run_demo.py --scenario drought --days 30
-   ```
-3. Inspect outputs under `data/sims/` and `results/`.
+---
+
+## 🚀 Features
+
+### 🧠 Generative Scenario Modeling
+- Diffusion-inspired models for synthesizing environmental states.
+- LLM-based narrative generation for interpretability.
+- Multi-modal scenario representations (text, images, structured data).
+
+### 🛡 Adversarial Stress Testing
+- RL-based adversarial agent that searches for worst-case conditions.
+- Automatic detection of hidden system vulnerabilities.
+- Batch comparison: *baseline vs adversarial performance.*
+
+### 🤖 RL Agent Simulation
+- REST-style scenario inputs.
+- Simulation pipelines for city-scale or system-scale environments.
+- Reward tracking, failure metrics, and policy stress-testing.
+
+### 📊 Dashboards & Visualization
+- Built-in **Flask dashboard**.
+- Plotly interactive charts.
+- Scenario browser (images, text descriptions, simulation traces).
+
+### 📦 Batch Evaluation
+- Automated runner for hundreds of runs.
+- Outputs JSON + CSV summaries.
+- Ideal for research reporting or policy robustness analysis.
+
+---
 
 
-See README_addendum.md for adversary training details.
-
-
-Batch evaluation script added: services/evaluator/batch_eval.py
-Run with: python services/evaluator/batch_eval.py
